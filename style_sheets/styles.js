@@ -91,4 +91,28 @@ export const styles = StyleSheet.create({
     spacer2: {
         margin: 20
     },
+    jokeContainer: {
+    backgroundColor: "#ffffff",
+    borderWidth: 1,
+    borderColor: "#999",
+    borderRadius: 10,
+    padding: 15,
+    marginVertical: 10,
+    width: "95%",
+},
+
+jokeTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 10,
+},
+
+jokeText: {
+    fontSize: 17,
+    color: "#444",
+    textAlign: "center",
+    lineHeight: 24,
+},
+
 });
