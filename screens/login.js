@@ -2,68 +2,90 @@ import { View, Text, TextInput, Button } from "react-native";
 import { styles } from "../style_sheets/styles";
 import { useNavigation } from '@react-navigation/native';
 import { useState } from "react";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase/firebase";
 
 
 export default function Login() {
-    const user = 'Admin';
-    const pass = '1234';
-
     const [loginTrue, setLogin] = useState(true);
 
     const navigation = useNavigation();
     const [loginData, setLoginData] = useState({
-        username: '',
+        email: '',
         password: '',
     });
     const [message, setMessage] = useState('');
 
 
     const handleFormChange = (text, field) => {
-        if (field == 'user') {
-            text = text.replace(/[^a-zA-Z0-9]/g, ''); // Block special chars
-            setLoginData({...loginData, username: text});
+        if (field == 'email') {
+            setLoginData({...loginData, email: text});
         } else if (field == 'pass') {
             text = text.replace(/\s/g, ''); // Block spaces
             setLoginData({...loginData, password: text});
         }
     };
 
-    const handleFormSubmit = () => {
-        if (loginTrue) {
-            // Logging in, check username and password to make sure they match data in database
-            if (loginData.username == user && loginData.password == pass) {
+
+    const handleFormSubmit = async () => {
+        if (loginData.email == '') {
+            setMessage("Email cannot be blank.");
+        } else if (!loginData.email.includes('@')) {
+            setMessage("Enter a valid email.");
+        } else if (loginData.password == '') {
+            setMessage("Password cannot be blank.");
+        } else if (loginTrue) {
+            // Logging in with Firebase
+            try {
+                await signInWithEmailAndPassword(
+                    auth,
+                    loginData.email,
+                    loginData.password
+                );
+
                 setMessage('');
                 navigation.navigate('Home');
-            } else {
-                setMessage("Username or password incorrect.");
+            } catch (error) {
+                console.log(error.code);
+                console.log(error.message);
+                setMessage(error.code);
             }
         } else {
-            // Creating account, check that username and password works
-            
-            // TODO: Ensure username does not match an existing user.
-            // Use: setMessage("Username taken."); if the username matches existing user.
-
-            // Password should not be below 10 chars.
+            // Creating account with Firebase
             if (loginData.password.length >= 10) {
-                // TODO: Allow account creation, and login user.
-                setMessage('');
-                navigation.navigate('Home');
+                try {
+                    await createUserWithEmailAndPassword(
+                        auth,
+                        loginData.email,
+                        loginData.password
+                    );
+
+                    setMessage('');
+                    navigation.navigate('Home');
+                } catch (error) {
+                    console.log(error.code);
+                    console.log(error.message);
+                    setMessage(error.code);
+                }
             } else {
                 setMessage('Password must be 10 characters or more.');
             }
         }
     }
 
+
     return (
         <View style={styles.container}>
             <Text style={styles.title}>{loginTrue ? 'Login' : 'Creating Account'}</Text>
 
-            <Text style={styles.subtitle}>Username:</Text>
+            <Text style={styles.subtitle}>Email:</Text>
             <TextInput
-                placeholder="enter username..."
-                value={loginData.username}
-                onChangeText={(txt) => handleFormChange(txt, 'user')}
+                placeholder="enter email..."
+                value={loginData.email}
+                onChangeText={(txt) => handleFormChange(txt, 'email')}
                 style={styles.input}
+                keyboardType="email-address"
+                autoCapitalize="none"
             />
 
             <Text style={styles.subtitle}>Password:</Text>
@@ -81,10 +103,13 @@ export default function Login() {
                 title={loginTrue ? 'LOGIN' : 'CREATE ACCOUNT'}
                 onPress={handleFormSubmit}
             /></View>
-            
+
             <Button
                 title={loginTrue ? 'SWITCH TO CREATION' : 'SWITCH TO LOGIN'}
-                onPress={() => setLogin(!loginTrue)}
+                onPress={() => {
+                    setLogin(!loginTrue);
+                    setMessage('');
+                }}
             />
         </View>
     )
