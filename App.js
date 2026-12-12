@@ -1,16 +1,14 @@
 import { Provider } from 'react-redux';
 import { store } from './redux/store.js';
 
-import {Button} from 'react-native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createStaticNavigation} from '@react-navigation/native';
-import {signOut} from 'firebase/auth';
-import {auth} from './firebase/firebase.js';
 
 import Login from './screens/login.js';
 import Overview from './screens/overview.js';
 import AddGoal from './screens/addGoal.js';
 import RemoveGoal from './screens/removeGoal.js';
+import LogoutButton from './components/logoutButton.js';
 
 const RootStack = createNativeStackNavigator({
   initialRouteName: 'Login',
@@ -20,7 +18,7 @@ const RootStack = createNativeStackNavigator({
       screen: Overview,
       options: ({navigation}) => ({
         headerLeft: () => (
-          <Button title="Logout" onPress={async () => { await signOut(auth); navigation.popToTop();}} />
+          <LogoutButton navigation={navigation}/>
         ),
       }),
     },

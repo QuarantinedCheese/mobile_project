@@ -2,8 +2,10 @@ import { View, Text, TextInput, Button } from "react-native";
 import { styles } from "../style_sheets/styles";
 import { useState } from "react";
 import { useNavigation } from '@react-navigation/native';
-import { appendGoal } from "../redux/reducers/goalSlice";
+import { appendGoal, setGoal } from "../redux/reducers/goalSlice";
 import { useSelector, useDispatch } from "react-redux";
+import { collection, addDoc } from "firebase/firestore/lite";
+import { auth, db } from "../firebase/firebase";
 
 export default function AddGoal() {
     const goals = useSelector(state => state.goal.goals);
@@ -31,7 +33,7 @@ export default function AddGoal() {
         }
     };
 
-    const handleFormSubmit = () => {
+    const handleFormSubmit = async () => {
 
         if (goalData.name === '') {
             setMessage("Name cannot be blank.");
@@ -39,18 +41,45 @@ export default function AddGoal() {
         else if (goalData.due === '') {
             setMessage("Due date cannot be blank.");
         }
+        else if (auth.currentUser == null) {
+            setMessage("You must be logged in.");
+        }
         else {
+            try {
+                const goal = {
+                    name: goalData.name,
+                    due: goalData.due,
+                    desc: goalData.desc,
+                };
 
-            dispatch(
-                appendGoal({
-                    ...goalData,
-                    id: Date.now().toString()
-                })
-            );
+                const goalRef = await addDoc(
+                    collection(
+                        db,
+                        "users",
+                        auth.currentUser.uid,
+                        "goals"
+                    ),
+                    goal
+                );
 
-            setMessage("");
-            setGoalData(initial);
-            navigation.goBack();
+                dispatch(
+                    appendGoal({
+                        ...goal,
+                        id: goalRef.id
+                    })
+                );
+
+                dispatch(setGoal(goals.length + 1));
+
+                setMessage("");
+                setGoalData(initial);
+                navigation.goBack();
+            }
+            catch (error) {
+                console.log(error.code);
+                console.log(error.message);
+                setMessage("Could not save goal.");
+            }
         }
     };
 

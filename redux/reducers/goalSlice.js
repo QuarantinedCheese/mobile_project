@@ -3,35 +3,16 @@ import { createSlice } from "@reduxjs/toolkit";
 export const goalSlice = createSlice({
     name: 'goal',
     initialState: {
-        overall: 10,
+        overall: 0,
         completed: 0,
-        goals: [
-            {
-                id: 0,
-                name: 'Banana',
-                due: '',
-                desc: 'eat a beautiful banana',
-            },
-            {
-                id: 1,
-                name: 'Workout',
-                due: '',
-                desc: 'Workout and get swole',
-            },
-            {
-                id: 2,
-                name: 'Finish Mobile PM1',
-                due: 'Nov 21st',
-                desc: '',
-            },
-        ]
+        goals: []
     },
     reducers: {
         increaseGoal: (state, action) => {
             state.overall += action.payload;
         },
         decreaseGoal: (state, action) => {
-            if (state.overall > 1) {
+            if (state.overall > 0) {
                 state.overall -= action.payload;
             }
         },
@@ -56,6 +37,14 @@ export const goalSlice = createSlice({
             state.goals.splice(
                 state.goals.findIndex(v => v.id === action.payload.id), 1
             );
+        },
+        setGoals: (state, action) => {
+            state.goals = action.payload;
+        },
+        clearGoals: (state) => {
+            state.goals = [];
+            state.overall = 0;
+            state.completed = 0;
         }
     }
 });
@@ -63,6 +52,8 @@ export const goalSlice = createSlice({
 export const {
     increaseGoal, decreaseGoal, setGoal,
     increaseCompleted, decreaseCompleted, setCompleted,
-    appendGoal, removeGoal
+    appendGoal, removeGoal, setGoals, clearGoals
 } = goalSlice.actions;
+
+
 export default goalSlice.reducer;
