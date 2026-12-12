@@ -26,6 +26,8 @@ The app was created using React and Expo with the use of Firebase to store goals
 
 - **State management:** Redux Toolkit and React Redux are used to manage goal information while the app is running.
 
+## Installation Instructions
+
 ### Prerequisites
 
 - Node.js and npm
