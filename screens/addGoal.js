@@ -104,10 +104,10 @@ export default function AddGoal() {
 
             <Text>{message}</Text>
 
-            <Button
+            <View style={styles.spacerBottom}><Button
                 title="ADD GOAL"
                 onPress={handleFormSubmit}
-            />
+            /></View>
         </View>
     );
 }
