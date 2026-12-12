@@ -5,7 +5,7 @@ import { useState } from "react";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/firebase";
 
-
+// Login screen for the app, allowing person to create or login to an account
 export default function Login() {
     const [loginTrue, setLogin] = useState(true);
 
@@ -16,17 +16,17 @@ export default function Login() {
     });
     const [message, setMessage] = useState('');
 
-
+// update the loginData state when the user types in the email or password fields
     const handleFormChange = (text, field) => {
         if (field == 'email') {
             setLoginData({...loginData, email: text});
         } else if (field == 'pass') {
-            text = text.replace(/\s/g, ''); // Block spaces
+            text = text.replace(/\s/g, ''); 
             setLoginData({...loginData, password: text});
         }
     };
 
-
+// Checking input fields and logging in or creating an account 
     const handleFormSubmit = async () => {
         if (loginData.email == '') {
             setMessage("Email cannot be blank.");

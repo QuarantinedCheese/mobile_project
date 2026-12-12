@@ -21,6 +21,7 @@ export default function AddGoal() {
     const [goalData, setGoalData] = useState(initial);
     const [message, setMessage] = useState("");
 
+     // allows the user to type in the name, due date, and description of the goal and updates the goalData
     const handleFormChange = (text, field) => {
         if (field === 'name') {
             setGoalData({ ...goalData, name: text });
@@ -33,6 +34,7 @@ export default function AddGoal() {
         }
     };
 
+    // Checks the input fields and adds the goal to the firestor and redux
     const handleFormSubmit = async () => {
 
         if (goalData.name === '') {

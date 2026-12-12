@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// Storing the overall goal, completed goal, and a list of goals in the redux store
 export const goalSlice = createSlice({
     name: 'goal',
     initialState: {

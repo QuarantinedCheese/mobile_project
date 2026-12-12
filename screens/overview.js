@@ -17,6 +17,7 @@ export default function Overview() {
     const [joke, setJoke] = useState("Loading joke...");
     const [goalMessage, setGoalMessage] = useState("");
 
+    // Getting a random joke from the JokeAPI
     const getJoke = () => {
         fetch("https://v2.jokeapi.dev/joke/Any?safe-mode")
             .then(response => response.json())
@@ -38,6 +39,7 @@ export default function Overview() {
             });
     };
 
+    // Getting the goals from the firestore and storing them in the redux store
     const getGoals = async () => {
         if (auth.currentUser == null) {
             setGoalMessage("You must be logged in.");
@@ -72,6 +74,7 @@ export default function Overview() {
         }
     };
 
+    // Getting the number of completed goals from the firestore and storing it in the redux store
     const getCompleted = async () => {
         if (auth.currentUser != null) {
             try {

@@ -2,6 +2,7 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from 'firebase/firestore/lite';
 import { getAuth } from "firebase/auth";
 
+// Our Firebase project configuration
 const firebaseConfig = {
     apiKey: "AIzaSyB1GXoknfkJ6ueDkLLdMJzH6gAnRxtaUTU",
     authDomain: "goaltracker-2ca7c.firebaseapp.com",
@@ -12,7 +13,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-
+// Database and authentication instances
 const db = getFirestore(app);
 const auth = getAuth(app);
 

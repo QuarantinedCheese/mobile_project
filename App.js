@@ -10,6 +10,7 @@ import AddGoal from './screens/addGoal.js';
 import RemoveGoal from './screens/removeGoal.js';
 import LogoutButton from './components/logoutButton.js';
 
+// Navigation between screens 
 const RootStack = createNativeStackNavigator({
   initialRouteName: 'Login',
   screens: {

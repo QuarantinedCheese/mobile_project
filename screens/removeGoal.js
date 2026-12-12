@@ -13,6 +13,7 @@ export default function RemoveGoal() {
 
     const dispatch = useDispatch();
 
+     // Deletes the goal from the firestore and redux
     const deleteGoal = async (goal) => {
         try {
             await deleteDoc(
@@ -33,7 +34,7 @@ export default function RemoveGoal() {
             console.log(error.message);
         }
     };
-
+    // Marking the goal as complete, deletes it from the firestore and redux, and increasing the completed count
     const completeGoal = async (goal) => {
         try {
             await deleteDoc(
